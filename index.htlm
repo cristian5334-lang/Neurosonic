@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEUROSONIC | Cerebro y Música</title>
+<style>
+:root {
+  --bg:#080d1b;
+  --panel:#111b31;
+  --cyan:#48e5e5;
+  --purple:#a78bfa;
+  --pink:#f472b6;
+  --white:#f4f7ff;
+  --muted:#aab6ce;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#080d1beF;
+  border-bottom:1px solid #263550;
+  padding:16px 7%;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px;
+  backdrop-filter:blur(15px);
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  min-height:520px;padding:85px 8%;
+  display:flex;align-items:center;
+  background:radial-gradient(ellipse at 75% 45%,#26356c 0%,#111b38 35%,#080d1b 75%);
+}
+.hero-content{max-width:750px}
+.tag{color:var(--cyan);letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:20px 0}
+h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:620px}
+.btn{
+  display:inline-block;background:var(--cyan);color:#07111c;
+  border:0;padding:14px 23px;border-radius:9px;
+  font-weight:bold;cursor:pointer;text-decoration:none;
+  margin:10px 8px 0 0;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.secondary{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+section{padding:75px 8%;scroll-margin-top:75px}
+.section-title{font-size:32px;margin:0 0 12px}
+.subtitle{color:var(--muted);line-height:1.7;max-width:750px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
+.card{
+  background:var(--panel);border:1px solid #273653;
+  padding:23px;border-radius:15px;
+}
+.card h3{margin-top:5px}
+.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.icon{font-size:35px;margin-bottom:12px}
+#cerebro{background:#0c1427}
+.brain-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:30px}
+.brain-art{
+  min-height:300px;display:flex;align-items:center;
+  justify-content:center;position:relative;
+  background:radial-gradient(circle,#253967,#111b31 65%);
+  border-radius:20px;font-size:120px;
+}
+.brain-art span{filter:drop-shadow(0 0 25px #a78bfa)}
+.regions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.region{
+  background:#17243c;color:white;border:1px solid #354866;
+  padding:14px;border-radius:10px;cursor:pointer;text-align:left;
+}
+.region:hover,.region.active{border-color:var(--cyan);background:#203753}
+#brainInfo{
+  margin-top:15px;padding:20px;border-left:3px solid var(--cyan);
+  background:#14213a;border-radius:8px;line-height:1.7;
+}
+#laboratorio{background:#0c1427}
+.lab-box{background:var(--panel);border:1px solid #30405d;border-radius:16px;padding:25px;margin-top:25px}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:20px 0}
+.value{color:var(--cyan);font-size:27px;font-weight:bold}
+select{background:#17243c;color:white;padding:12px;border-radius:8px;border:1px solid #40516e}
+#quizOptions{display:grid;gap:12px;margin-top:20px}
+.option{
+  background:#1a2942;color:white;padding:16px;
+  border:1px solid #40516e;border-radius:9px;
+  text-align:left;cursor:pointer;
+}
+.option:hover{border-color:var(--cyan)}
+#feedback{margin-top:18px;line-height:1.7}
+footer{text-align:center;padding:35px;color:var(--muted);border-top:1px solid #273653}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:700px){
+ header{padding:14px 5%}
+ nav{gap:12px}
+ .hero{padding:65px 6%}
+ section{padding:55px 6%}
+ .brain-layout{grid-template-columns:1fr}
+ .brain-art{min-height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">NEURO<span>SONIC</span></div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#cerebro">El cerebro</a>
+  <a href="#laboratorio">Laboratorio</a>
+  <a href="#desafio">Desafíos</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="hero-content">
+  <div class="tag">NEUROCIENCIA · MÚSICA · APRENDIZAJE</div>
+  <h1>Tu cerebro.<br>La música.<br><span>Un universo.</span></h1>
+  <p>
+   ¿Qué sucede en tu cerebro cuando escuchas una melodía?
+   ¿Por qué una canción puede despertar recuerdos?
+   Explora, experimenta y descubre la fascinante relación
+   entre el cerebro humano y la música.
+  </p>
+  <a class="btn" href="#cerebro">Explorar el cerebro</a>
+  <a class="btn secondary" href="#laboratorio">Entrar al laboratorio</a>
+ </div>
+</section>
+
+<section id="cerebro">
+ <div class="tag">01 / NEUROCIENCIA</div>
+ <h2 class="section-title">Explora tu cerebro musical</h2>
+ <p class="subtitle">
+  El procesamiento musical involucra redes cerebrales distribuidas.
+  Selecciona una región para conocer algunas de sus funciones.
+ </p>
+ <div class="brain-layout">
+  <div class="brain-art"><span>🧠</span></div>
+  <div>
+   <div class="regions">
+    <button class="region active" onclick="showBrain(0)">🎧 Corteza auditiva</button>
+    <button class="region" onclick="showBrain(1)">💭 Hipocampo</button>
+    <button class="region" onclick="showBrain(2)">❤️ Amígdala</button>
+    <button class="region" onclick="showBrain(3)">🎼 Corteza prefrontal</button>
+    <button class="region" onclick="showBrain(4)">🥁 Cerebelo</button>
+    <button class="region" onclick="showBrain(5)">🔗 Núcleo accumbens</button>
+   </div>
+   <div id="brainInfo">
+    <strong>Corteza auditiva</strong><br>
+    Participa en el análisis de características del sonido,
+    como el tono, el timbre y los patrones auditivos.
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="laboratorio">
+ <div class="tag">02 / EXPERIMENTACIÓN</div>
+ <h2 class="section-title">Laboratorio de sonidos</h2>
+ <p class="subtitle">
+  Experimenta con sonidos generados en tiempo real.
+  Modifica la frecuencia y descubre cómo cambia lo que escuchas.
+ </p>
+ <div class="lab-box">
+  <h3>🔊 Experimenta con las frecuencias</h3>
+  <p class="subtitle">Mueve el control para cambiar la frecuencia del sonido.</p>
+  <div class="value"><span id="freqValue">440</span> Hz</div>
+  <input type="range" id="frequency" min="100" max="1500" value="440" step="10">
+  <p id="freqDescription">Una frecuencia de referencia cercana a la nota La4.</p>
+  <button class="btn" onclick="playTone()">▶ Reproducir sonido</button>
+  <button class="btn secondary" onclick="stopTone()">■ Detener</button>
+  <p class="small">Utiliza audífonos a volumen moderado. Tu navegador puede solicitar autorización para reproducir audio.</p>
+ </div>
+
+ <div class="lab-box">
+  <h3>🥁 Construye un ritmo</h3>
+  <p class="subtitle">Activa las casillas y crea tu propio patrón rítmico.</p>
+  <div id="beats" style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:25px 0"></div>
+  <button class="btn" onclick="toggleBeat()">▶ Escuchar ritmo</button>
+  <button class="btn secondary" onclick="clearBeat()">Limpiar</button>
+  <p class="small">Cada columna representa un pulso de la secuencia.</p>
+ </div>
+</section>
+
+<section id="desafio">
+ <div class="tag">03 / PON A PRUEBA TU CONOCIMIENTO</div>
+ <h2 class="section-title">Desafía tu cerebro</h2>
+ <p class="subtitle">Responde y descubre cuánto sabes sobre música y neurociencia.</p>
+ <div class="lab-box">
+  <div class="small" id="progress">PREGUNTA 1 DE 5</div>
+  <h3 id="question" style="font-size:22px;margin-top:20px"></h3>
+  <div id="quizOptions"></div>
+  <div id="feedback"></div>
+  <button class="btn" id="nextQuestion" onclick="nextQuestion()" style="display:none">Siguiente pregunta →</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">NEURO<span>SONIC</span></div>
+ <p>Un viaje por el cerebro y la música.</p>
+ <p class="small">Proyecto educativo de divulgación científica.</p>
+</footer>
+
+<script>
+const brainData=[
+ ["Corteza auditiva","Participa en el análisis de características del sonido, como el tono, el timbre y los patrones auditivos."],
+ ["Hipocampo","Está relacionado con la formación y recuperación de recuerdos. La música puede actuar como una pista para evocar experiencias autobiográficas."],
+ ["Amígdala","Participa en el procesamiento emocional. Interactúa con otras redes cerebrales durante la experiencia musical."],
+ ["Corteza prefrontal","Interviene en procesos como la atención, la anticipación, la planificación y la evaluación de experiencias musicales."],
+ ["Cerebelo","Participa en la coordinación temporal, el ritmo y la sincronización del movimiento con estímulos musicales."],
+ ["Núcleo accumbens","Forma parte de circuitos relacionados con la motivación, la recompensa y el placer musical."]
+];
+
+function showBrain(index){
+ document.querySelectorAll(".region").forEach((b,i)=>b.classList.toggle("active",i===index));
+ document.getElementById("brainInfo").innerHTML="<strong>"+brainData[index][0]+"</strong><br>"+brainData[index][1];
+}
+
+let audioContext, oscillator, gain;
+const freq=document.getElementById("frequency");
+freq.addEventListener("input",()=>{
+ document.getElementById("freqValue").textContent=freq.value;
+ document.getElementById("freqDescription").textContent=
+ freq.value<300?"Frecuencia relativamente grave.":
+ freq.value>900?"Frecuencia relativamente aguda.":
+ "Frecuencia intermedia.";
+ if(oscillator) oscillator.frequency.setTargetAtTime(Number(freq.value),audioContext.currentTime,0.03);
+});
+
+async function playTone(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){alert("Tu navegador no admite audio web.");return;}
+  if(!audioContext) audioContext=new AudioContextClass();
+  if(audioContext.state==="suspended") await audioContext.resume();
+  stopTone();
+  oscillator=audioContext.createOscillator();
+  gain=audioContext.createGain();
+  oscillator.type="sine";
+  oscillator.frequency.value=Number(freq.value);
+  gain.gain.value=0.12;
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+ }catch(e){alert("No fue posible iniciar el sonido.");}
+}
+function stopTone(){
+ if(oscillator){
+  try{oscillator.stop();}catch(e){}
+  oscillator=null;
+ }
+}
+
+const beats=document.getElementById("beats");
+let pattern=Array(8).fill(false);
+let beatTimer=null;
+let beatIndex=0;
+pattern.forEach((v,i)=>{
+ const b=document.createElement("button");
+ b.textContent="♪";
+ b.style.cssText="padding:15px 0;border-radius:8px;border:1px solid #40516e;background:#17243c;color:#fff;cursor:pointer;font-size:20px";
+ b.onclick=()=>{pattern[i]=!pattern[i];drawBeats();};
+ beats.appendChild(b);
+});
+function drawBeats(){
+ [...beats.children].forEach((b,i)=>{
+  b.style.background=pattern[i]?"#48bfc5":"#17243c";
+  b.style.color=pattern[i]?"#07111c":"white";
+ });
+}
+function toggleBeat(){
+ if(beatTimer){clearInterval(beatTimer);beatTimer=null;return;}
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return;
+ if(!audioContext)audioContext=new AudioContextClass();
+ audioContext.resume();
+ beatIndex=0;
+ beatTimer=setInterval(()=>{
+  if(pattern[beatIndex]){
+   const o=audioContext.createOscillator();
+   const g=audioContext.createGain();
+   o.frequency.value=beatIndex%2===0?180:280;
+   g.gain.setValueAtTime(0.25,audioContext.currentTime);
+   g.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+0.12);
+   o.connect(g);g.connect(audioContext.destination);
+   o.start();o.stop(audioContext.currentTime+0.13);
+  }
+  [...beats.children].forEach((b,i)=>{
+   b.style.outline=i===beatIndex?"2px solid #48e5e5":"none";
+  });
+  beatIndex=(beatIndex+1)%8;
+ },300);
+}
+function clearBeat(){
+ if(beatTimer){clearInterval(beatTimer);beatTimer=null;}
+ pattern.fill(false);drawBeats();
+ [...beats.children].forEach(b=>b.style.outline="none");
+}
+
+const questions=[
+ {q:"¿Qué estructura participa en la formación de recuerdos?",a:["Hipocampo","Cerebelo","Corteza visual"],c:0,e:"El hipocampo es fundamental para distintos procesos de memoria."},
+ {q:"¿Qué región participa en el procesamiento auditivo?",a:["Corteza auditiva","Amígdala","Corteza motora primaria"],c:0,e:"La corteza auditiva participa en el análisis de los sonidos."},
+ {q:"¿Qué estructura participa en la coordinación temporal y el ritmo?",a:["Hipocampo","Cerebelo","Amígdala"],c:1,e:"El cerebelo contribuye a la coordinación temporal y motora."},
+ {q:"¿La experiencia musical involucra una sola región cerebral?",a:["Sí, únicamente el oído","No, involucra redes distribuidas","Sí, únicamente el hipocampo"],c:1,e:"La música involucra redes cerebrales que interactúan entre sí."},
+ {q:"¿La música puede evocar recuerdos autobiográficos?",a:["Sí, en algunas personas y circunstancias","Nunca","Solamente durante el sueño"],c:0,e:"La música puede funcionar como una pista para recuperar recuerdos personales."}
+];
+let current=0,score=0,answered=false;
+function renderQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("progress").textContent="PREGUNTA "+(current+1)+" DE "+questions.length;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextQuestion").style.display="none";
+ const container=document.getElementById("quizOptions");
+ container.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.textContent=answer;
+  b.onclick=()=>answerQuestion(i);
+  container.appendChild(b);
+ });
+}
+function answerQuestion(i){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ if(i===q.c)score++;
+ document.querySelectorAll(".option").forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.c)b.style.borderColor="#48e5e5";
+  else if(j===i)b.style.borderColor="#f472b6";
+ });
+ document.getElementById("feedback").innerHTML=
+ (i===q.c?"<strong style='color:#48e5e5'>¡Correcto!</strong> ":"<strong style='color:#f472b6'>¡Vamos a aprender!</strong> ")+q.e;
+ document.getElementById("nextQuestion").style.display="inline-block";
+ document.getElementById("nextQuestion").textContent=current===questions.length-1?"Ver resultado":"Siguiente pregunta →";
+}
+function nextQuestion(){
+ if(current<questions.length-1){current++;renderQuestion();}
+ else{
+  document.getElementById("question").textContent="¡Desafío completado!";
+  document.getElementById("quizOptions").innerHTML="";
+  document.getElementById("feedback").innerHTML="<strong style='color:#48e5e5;font-size:24px'>"+score+" / "+questions.length+"</strong><br>Has completado el desafío de Neurosonic.";
+  document.getElementById("nextQuestion").textContent="Volver a jugar";
+  document.getElementById("nextQuestion").onclick=()=>{
+   current=0;score=0;
+   document.getElementById("nextQuestion").onclick=nextQuestion;
+   renderQuestion();
+  };
+ }
+}
+renderQuestion();
+</script>
+</body>
+</html>
